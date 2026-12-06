@@ -3,9 +3,12 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme } from 'react-native';
 import { useFonts } from 'expo-font'
+import { useAuthStore } from '@/stores/authStore';
 
-export default function TabLayout() {
+export default function RootLayout() {
   const colorScheme = useColorScheme();
+
+  const { isAuthenticated } = useAuthStore()
 
   const [fontsLoaded, error] = useFonts({
     'Poppins-ExtraLight': require('../../assets/fonts/Poppins/Poppins-ExtraLight.ttf'),
@@ -20,8 +23,16 @@ export default function TabLayout() {
   })
 
   return (
-    <Stack>
-      <Stack.Screen name='index'/>
+    <Stack
+      screenOptions={{
+        headerShown: false
+      }}
+    >
+      <Stack.Protected guard={isAuthenticated}>
+        <Stack.Screen name='(tabs)'/>
+      </Stack.Protected>
+      <Stack.Screen name='loginScreen'/>
+      <Stack.Screen name='registerScreen'/>
     </Stack>
   );
 }
