@@ -14,8 +14,13 @@ interface AuthState {
 
 export const useAuthStore = create<AuthState>((set) => ({
 
-    user: null,
-    isAuthenticated: false,
+    // user: null,
+    user: {
+        id: 0,
+        email: 'user1@example.com',
+        name: 'user1'
+    },
+    isAuthenticated: true,
     isLoading: false,
 
     initialise: async () => {

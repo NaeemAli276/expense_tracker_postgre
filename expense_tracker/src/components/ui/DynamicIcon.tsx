@@ -23,7 +23,8 @@ import {
     User,
     EllipsisVertical,
     Trash,
-    Wallet
+    Wallet,
+    Home
 } from 'lucide-react-native';
 import type { LucideProps } from 'lucide-react-native';
 
@@ -53,7 +54,8 @@ const iconMap = {
     User,
     EllipsisVertical,
     Trash,
-    Wallet
+    Wallet,
+    Home
 } as const;
 
 type IconName = keyof typeof iconMap;

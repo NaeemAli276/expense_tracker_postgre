@@ -41,7 +41,7 @@ const TextInputField: React.FC<TextInputFieldProps> = ({
         onPress={onPress}
       /> 
       <Pressable
-        className={`${type === 'password' ? 'flex' : 'hidden'} absolute top-[1.15rem] right-4`}
+        className={`${type === 'password' ? 'flex' : 'hidden'} absolute top-5 right-4`}
         onPress={handleHidePassword}
       >
         <DynamicIcon
@@ -52,7 +52,7 @@ const TextInputField: React.FC<TextInputFieldProps> = ({
           }
           color={'#94a3b8'}
           strokeWidth={1.2}
-          size={28}
+          size={24}
         />
       </Pressable>
     </View>

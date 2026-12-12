@@ -1,24 +1,43 @@
 import { View, Text } from 'react-native'
 import React from 'react'
-import { Stack } from 'expo-router'
+import { Tabs } from 'expo-router'
+import DynamicIcon from '@/components/ui/DynamicIcon'
 
 const _layout = () => {
     return (
-        <Stack
+        <Tabs
             screenOptions={{
-                headerShown: false
+                headerShown: false,
+                tabBarActiveTintColor: '#3b82f6',
+                tabBarStyle: {
+                    paddingVertical: 4 * 2,
+                    paddingTop: 4 * 3,
+                    flex: 1
+                }
             }}
         >
-            <Stack.Screen
+            <Tabs.Screen
                 name='index'
+                options={{
+                    title: 'Home',
+                    tabBarIcon: ({color, focused}) => (
+                        <DynamicIcon
+                            name='Home'
+                            color={focused ? color : '#94a3b8'}
+                        />
+                    )
+                }}
             />
-            <Stack.Screen
+            <Tabs.Screen
                 name='transactions'
             />
-            <Stack.Screen
+            <Tabs.Screen
                 name='stats'
             />
-        </Stack>
+            <Tabs.Screen
+                name='settingsScreen'
+            />
+        </Tabs>
     )
 }
 
