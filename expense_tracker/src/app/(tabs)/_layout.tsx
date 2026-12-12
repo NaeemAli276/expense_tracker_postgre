@@ -9,7 +9,15 @@ const _layout = () => {
                 headerShown: false
             }}
         >
-            
+            <Stack.Screen
+                name='index'
+            />
+            <Stack.Screen
+                name='transactions'
+            />
+            <Stack.Screen
+                name='stats'
+            />
         </Stack>
     )
 }

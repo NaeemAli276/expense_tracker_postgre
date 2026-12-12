@@ -17,6 +17,13 @@ module.exports = {
         "poppins-bold": ['Poppins-Bold'],
         "poppins-black": ['Poppins-Black'],
       },
+      colors: {
+        'background': '#f5f5f5',
+        'primary': '#3b82f6',
+        'secondary': '#2563eb',
+        'accent': '#93c5fd',
+        'text': '#1e3a8a'
+      }
     },
   },
   plugins: [],

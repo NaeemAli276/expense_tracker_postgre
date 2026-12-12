@@ -4,6 +4,7 @@ import { User } from '@/constants/types'
 interface AuthState {
     user: User | null
     isAuthenticated: boolean
+    isLoading: boolean
     
     initialise: () => void
     login: (email: string, password: string) => Promise<void>
@@ -14,7 +15,8 @@ interface AuthState {
 export const useAuthStore = create<AuthState>((set) => ({
 
     user: null,
-    isAuthenticated: true,
+    isAuthenticated: false,
+    isLoading: false,
 
     initialise: async () => {
 
