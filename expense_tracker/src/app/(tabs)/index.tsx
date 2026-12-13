@@ -6,7 +6,7 @@ import { Redirect } from 'expo-router'
 import DynamicIcon from '@/components/ui/DynamicIcon'
 import SafeWrapper from '@/components/ui/SafeWrapper'
 import ExpensesIncomeCard from '@/components/features/ExpensesIncomeCard'
-
+import PieChartCard from '@/components/features/PieChartCard'
 
 const index = () => {
   
@@ -87,6 +87,11 @@ const index = () => {
           />
 
         </View>
+
+        {/* pie chart */}
+        <PieChartCard
+          
+        />
 
       </SafeWrapper>
     )
