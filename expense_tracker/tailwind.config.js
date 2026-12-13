@@ -18,7 +18,7 @@ module.exports = {
         "poppins-black": ['Poppins-Black'],
       },
       colors: {
-        'background': '#f5f5f5',
+        'background': '#f1f5f9',
         'primary': '#3b82f6',
         'secondary': '#2563eb',
         'accent': '#93c5fd',

@@ -5,7 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { Redirect } from 'expo-router'
 import DynamicIcon from '@/components/ui/DynamicIcon'
 import SafeWrapper from '@/components/ui/SafeWrapper'
-import ProfileBtn from '@/components/ui/ProfileBtn'
+import ExpensesIncomeCard from '@/components/features/ExpensesIncomeCard'
+
 
 const index = () => {
   
@@ -41,6 +42,12 @@ const index = () => {
     return (
       <SafeWrapper>
 
+        {/* blue header background */}
+        <View
+          className='absolute top-0 left-0 w-[120%] h-80 bg-secondary'
+        >
+        </View>
+
         {/* header section */}
         <View
           className='flex flex-row items-center justify-between w-full h-auto'
@@ -51,22 +58,36 @@ const index = () => {
             className='flex flex-col w-3/4 h-auto gap-1'
           >
             <Text
-              className='text-3xl/tight text-text font-poppins-medium'
+              className='text-3xl/tight text-background font-poppins-semibold'
             >
               Hi {user?.name}
             </Text>
             <Text
-              className='text-sm/tight text-text font-poppins-light'
+              className='text-sm/tight text-background font-poppins-light'
             >
               Let's manage your money
             </Text>
           </View>
 
-          {/* account btn */}
-          <ProfileBtn/>
+        </View>
+
+        {/* Expenses / income cards */}
+        <View
+          className='flex flex-row items-center w-full h-auto gap-3 pr-3'
+        >
+          
+          {/* expense card */}
+          <ExpensesIncomeCard
+            type='income'
+          />
+
+          {/* income card */}
+          <ExpensesIncomeCard
+            type='expenses'
+          />
 
         </View>
-        
+
       </SafeWrapper>
     )
   }

@@ -1,6 +1,6 @@
 import { View, Text, TextInput, Pressable } from 'react-native'
 import React from 'react'
-import DynamicIcon from './DynamicIcon'
+import DynamicIcon from '../ui/DynamicIcon'
 
 interface TextInputFieldProps {
   name: string

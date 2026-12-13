@@ -1,6 +1,6 @@
 import { View, Text, Pressable } from 'react-native'
 import React from 'react'
-import DynamicIcon from './DynamicIcon'
+import DynamicIcon from '../ui/DynamicIcon'
 
 interface CheckboxInputProps {
     isClicked: boolean

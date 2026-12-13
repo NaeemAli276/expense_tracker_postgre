@@ -1,6 +1,4 @@
 import {
-    Vault,
-    Send,
     ArrowLeft,
     Eye,
     EyeOff,
@@ -8,30 +6,20 @@ import {
     Settings,
     Search,
     X,
-    Loader,
-    MessageSquare,
-    ScanQrCode,
-    Forward,
-    UsersRoundCollaboration,
-    MessageSquarePlus,
-    Triangle,
     Server,
-    Dot,
-    UserPlus,
     LogOut,
     ChevronRight,
     User,
-    EllipsisVertical,
     Trash,
     Wallet,
-    Home
+    Home,
+    SquareText,
+    ChartColumnBig
 } from 'lucide-react-native';
 import type { LucideProps } from 'lucide-react-native';
 
 
 const iconMap = {
-    Vault,
-    Send,
     ArrowLeft,
     Eye,
     EyeOff,
@@ -39,23 +27,15 @@ const iconMap = {
     Settings,
     Search,
     X,
-    Loader,
-    MessageSquare,
-    ScanQrCode,
-    Forward,
-    UsersRoundCollaboration,
-    MessageSquarePlus,
-    Triangle,
     Server,
-    Dot,
-    UserPlus,
     LogOut,
     ChevronRight,
     User,
-    EllipsisVertical,
     Trash,
     Wallet,
-    Home
+    Home,
+    SquareText,
+    ChartColumnBig
 } as const;
 
 type IconName = keyof typeof iconMap;

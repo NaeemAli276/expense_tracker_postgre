@@ -10,9 +10,10 @@ const _layout = () => {
                 headerShown: false,
                 tabBarActiveTintColor: '#3b82f6',
                 tabBarStyle: {
-                    paddingVertical: 4 * 2,
-                    paddingTop: 4 * 3,
-                    flex: 1
+                    height: 4 * 20,
+                    paddingTop: 4 * 2,
+                    display: 'flex',
+                    alignItems: 'center'
                 }
             }}
         >
@@ -24,18 +25,49 @@ const _layout = () => {
                         <DynamicIcon
                             name='Home'
                             color={focused ? color : '#94a3b8'}
+                            strokeWidth={1.2}
                         />
                     )
                 }}
             />
             <Tabs.Screen
                 name='transactions'
+                options={{
+                    title: 'Transactions',
+                    tabBarIcon: ({color, focused}) => (
+                        <DynamicIcon
+                            name='SquareText'
+                            color={focused ? color : '#94a3b8'}
+                            strokeWidth={1.2}
+                        />
+                    )
+                }}
             />
             <Tabs.Screen
                 name='stats'
+                options={{
+                    title: 'Stats',
+                    tabBarIcon: ({color, focused}) => (
+                        <DynamicIcon
+                            name='ChartColumnBig'
+                            color={focused ? color : '#94a3b8'}
+                            strokeWidth={1.2}
+                        />
+                    )
+                }}
             />
             <Tabs.Screen
                 name='settingsScreen'
+                options={{
+                    title: 'Settings',
+                    tabBarIcon: ({color, focused}) => (
+                        <DynamicIcon
+                            name='Settings'
+                            color={focused ? color : '#94a3b8'}
+                            strokeWidth={1.2}
+                        />
+                    )
+                }}
             />
         </Tabs>
     )
