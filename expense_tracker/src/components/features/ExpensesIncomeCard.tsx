@@ -15,7 +15,7 @@ const ExpensesIncomeCard: React.FC<ExpensesIncomeCardProps> = ({
 
     return (
         <View
-            className={`${type === 'expenses' ? 'bg-rose-100' : 'bg-emerald-100'} p-4 rounded-md w-1/2 h-28 shadow flex flex-col gap-1 py-3`}
+            className={`${type === 'expenses' ? 'bg-rose-100' : 'bg-emerald-100'} p-4 rounded-lg w-1/2 h-28 shadow flex flex-col gap-1 py-3`}
         >
             
             {/* name */}

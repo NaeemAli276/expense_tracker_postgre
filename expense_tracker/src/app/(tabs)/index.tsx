@@ -44,7 +44,7 @@ const index = () => {
 
         {/* blue header background */}
         <View
-          className='absolute top-0 left-0 w-[120%] h-72 bg-secondary'
+          className='absolute top-0 left-0 w-[120%] h-[17.75rem] bg-secondary'
         >
         </View>
 
