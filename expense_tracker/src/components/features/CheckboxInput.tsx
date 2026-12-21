@@ -19,7 +19,7 @@ const CheckboxInput: React.FC<CheckboxInputProps> = ({
             onPress={onPress}
         >
             <View
-                className={`${isClicked ? 'bg-primary' : 'bg-background'} border rounded-md size-5 border-primary flex items-center justify-center`}
+                className={`${isClicked ? 'bg-blue' : ''} border rounded-md size-5 border-blue flex items-center justify-center`}
             >
                 {
                     isClicked
@@ -31,7 +31,7 @@ const CheckboxInput: React.FC<CheckboxInputProps> = ({
                 }
             </View>
             <Text
-                className='text-sm font-poppins-regular text-text/70'
+                className='text-sm font-poppins-regular text-dark/70'
             >
                 {name}
             </Text>

@@ -18,11 +18,22 @@ module.exports = {
         "poppins-black": ['Poppins-Black'],
       },
       colors: {
-        'background': '#f1f5f9',
-        'primary': '#3b82f6',
-        'secondary': '#2563eb',
-        'accent': '#93c5fd',
-        'text': '#1e3a8a'
+        // 'background': '#f1f5f9',
+        // 'primary': '#3b82f6',
+        // 'secondary': '#2563eb',
+        // 'accent': '#93c5fd',
+        // 'text': '#1e3a8a',
+
+        'blue': '#1253ed',
+        'darkBlue': '#03369D',
+        'lightBlue': '#DFE9FF',
+        'light': '#f2f4f7',
+        'white': '#ffffff',
+        'grayLight': '#DBE1E8',
+        'gray': '#767ABC',
+        'grayDark': '#4B5666',
+        'dark': '#131415'
+
       }
     },
   },

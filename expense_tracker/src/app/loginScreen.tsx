@@ -21,8 +21,10 @@ const loginScreen = () => {
 
   return (
     <SafeAreaView
-      className='flex flex-col w-full h-screen gap-16 p-8 bg-background'
+      className='relative flex flex-col w-full h-screen gap-16 p-8 bg-background'
     >
+
+      <View className='absolute top-0 left-0 h-[38%] w-[29rem] bg-blue'></View>
 
       <View
         className='flex flex-col w-full h-auto gap-8'
@@ -32,12 +34,12 @@ const loginScreen = () => {
         >
           <DynamicIcon
             name='Wallet'
-            color={'#3b82f6'}
+            color={'#fff'}
             size={28}
             strokeWidth={1.4}
           />
           <Text
-            className='text-2xl text-text font-poppins-semibold'
+            className='text-2xl text-white font-poppins-semibold'
           >
             FinTrack
           </Text>
@@ -46,12 +48,12 @@ const loginScreen = () => {
           className='flex flex-col gap-2'
         >
           <Text
-            className='text-3xl text-text font-poppins-semibold'
+            className='text-3xl text-white font-poppins-semibold'
           >
             Sign in to your account
           </Text>
           <Text
-            className='font-poppins-regular text-text/80'
+            className='font-poppins-regular text-white/70'
           >
             Sign into your account to view your expenses
           </Text>
@@ -102,7 +104,7 @@ const loginScreen = () => {
           href={'/registerScreen'}
         >
           <Text
-            className='text-text/50'
+            className='text-dark/50 font-poppins-regular'
           >
             Don't have an account? Create one
           </Text>

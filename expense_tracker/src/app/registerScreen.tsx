@@ -22,8 +22,10 @@ const registerScreen = () => {
 
     return (
         <SafeAreaView
-            className='flex flex-col w-full h-screen gap-16 p-8 bg-background'
+            className='relative flex flex-col w-full h-screen gap-16 p-8 bg-background'
         >
+            
+            <View className='absolute top-0 left-0 bg-blue w-[29rem] h-[34%]'></View>
 
             <View
                 className='flex flex-col w-full h-auto gap-8'
@@ -33,12 +35,12 @@ const registerScreen = () => {
                 >
                     <DynamicIcon
                         name='Wallet'
-                        color={'#3b82f6'}
+                        color={'#ffffff'}
                         size={28}
                         strokeWidth={1.4}
                     />
                     <Text
-                        className='text-2xl text-text font-poppins-semibold'
+                        className='text-2xl text-white font-poppins-semibold'
                     >
                         FinTrack
                     </Text>
@@ -47,12 +49,12 @@ const registerScreen = () => {
                     className='flex flex-col gap-2'
                 >
                     <Text
-                        className='text-3xl text-text font-poppins-semibold'
+                        className='text-3xl text-white font-poppins-semibold'
                     >
                         Create an account
                     </Text>
                     <Text
-                        className='font-poppins-regular text-text/80'
+                        className='font-poppins-regular text-white/70'
                     >
                         Create an account to start tracking your expenses
                     </Text>
@@ -113,7 +115,7 @@ const registerScreen = () => {
                     href={'/loginScreen'}
                 >
                     <Text
-                        className='text-text/50'
+                        className='text-dark/50 font-poppins-regular'
                     >
                         Already have an account? Sign in
                     </Text>

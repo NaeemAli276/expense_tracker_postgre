@@ -8,5 +8,9 @@ export type Expense = {
     id: number
     amount: number
     description: number | null
-    expense_date: string
+    expense_date: string,
+    category: {
+        id: number
+        name: string
+    }
 }

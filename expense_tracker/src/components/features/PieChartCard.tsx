@@ -51,18 +51,18 @@ const PieChartCard = ({
 
             {/* piechart */}
             <View
-                className='relative flex flex-row items-start justify-start w-full h-auto gap-4 pl-3'
+                className='relative flex flex-row items-start justify-start w-full h-auto gap-4 pl-1'
             >
                 <View
-                    className='flex flex-col items-center justify-center absolute z-20 bg-white size-20 top-[1.8rem] left-[2.55rem] rounded-full'
+                    className='flex flex-col items-center justify-center absolute z-20 bg-white size-20 top-[1.8rem] left-8 rounded-full'
                 >
                     <Text
-                        className='text-xl text-center text-text font-poppins-medium'
+                        className='text-xl text-center text-dark font-poppins-medium'
                     >
                         £{pieData.reduce((sum, item) => sum + item.value, 0)}
                     </Text>
                     <Text
-                        className='text-sm text-text font-poppins-regular'
+                        className='text-sm text-dark font-poppins-regular'
                     >
                         Total
                     </Text>
@@ -80,7 +80,7 @@ const PieChartCard = ({
                     contentContainerClassName='flex flex-col gap-2'
                     renderItem={(item: any) => {
 
-                        console.log(item.item)
+                        // console.log(item.item)
 
                         return (
                             <View
@@ -96,12 +96,12 @@ const PieChartCard = ({
                                     className='flex flex-row items-center justify-between w-full pr-8'
                                 >
                                     <Text
-                                        className='text-sm text-text font-poppins-medium'
+                                        className='text-sm text-dark font-poppins-medium'
                                     >
                                         {item.item.category}
                                     </Text>
                                     <Text
-                                        className='text-sm text-text font-poppins-regular'
+                                        className='text-sm text-dark font-poppins-regular'
                                     >
                                         £{item.item.total}
                                     </Text>

@@ -13,10 +13,10 @@ const SubmitBtn: React.FC<SubmitBtnProps> = ({
     return (
         <TouchableOpacity
             onPress={onPress}
-            className='flex items-center w-full h-auto p-3 rounded-md bg-primary '
+            className='flex items-center w-full h-auto p-3 rounded-md bg-blue active:bg-darkBlue'
         >
             <Text
-                className='text-xl font-poppins-semibold text-background'
+                className='text-xl text-white font-poppins-semibold group-active:text-white/80'
             >
                 {name}
             </Text>

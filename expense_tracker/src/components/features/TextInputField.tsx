@@ -28,7 +28,7 @@ const TextInputField: React.FC<TextInputFieldProps> = ({
       className='relative flex flex-col w-full h-auto '
     >
       <Text
-        className='absolute top-2 left-3.5 text-text/80 font-poppins-regular'
+        className='absolute top-2 left-3.5 text-dark/80 font-poppins-regular'
       >
         {name}
       </Text>
@@ -36,7 +36,7 @@ const TextInputField: React.FC<TextInputFieldProps> = ({
         placeholder={placeholder}
         value={value}
         onChangeText={onChangeText}
-        className='w-full h-auto p-2 pt-8 pb-2 border rounded-md placeholder:text-text/70 text-text font-poppins-regular pl-3.5 border-primary'   
+        className='w-full h-auto p-2 pt-8 pb-2 border rounded-md placeholder:text-dark/70 text-dark font-poppins-regular pl-3.5 border-blue'   
         secureTextEntry={hide_password}  
         onPress={onPress}
       /> 
@@ -50,7 +50,7 @@ const TextInputField: React.FC<TextInputFieldProps> = ({
             ? 'EyeOff'
             : 'Eye'
           }
-          color={'#94a3b8'}
+          color={'#767ABC'}
           strokeWidth={1.2}
           size={24}
         />

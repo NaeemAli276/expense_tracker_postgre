@@ -11,7 +11,7 @@ const SafeWrapper: React.FC<SafeWrapperProps> = ({
 }) => {
     return (
         <SafeAreaView
-            className='relative flex flex-col w-full h-screen gap-8 p-6 py-6 bg-background'
+            className='relative flex flex-col w-full h-screen gap-4 p-6 py-6 bg-darkGray/[0.01]'
         >
             {children}
         </SafeAreaView>

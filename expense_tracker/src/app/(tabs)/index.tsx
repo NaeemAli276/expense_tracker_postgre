@@ -7,6 +7,7 @@ import DynamicIcon from '@/components/ui/DynamicIcon'
 import SafeWrapper from '@/components/ui/SafeWrapper'
 import ExpensesIncomeCard from '@/components/features/ExpensesIncomeCard'
 import PieChartCard from '@/components/features/PieChartCard'
+import RecentTransactionContainer from '@/components/features/RecentTransactionContainer'
 
 const index = () => {
   
@@ -44,7 +45,7 @@ const index = () => {
 
         {/* blue header background */}
         <View
-          className='absolute top-0 left-0 w-[120%] h-[17.75rem] bg-secondary'
+          className='absolute top-0 left-0 w-[120%] h-[17.75rem] bg-blue'
         >
         </View>
 
@@ -58,12 +59,12 @@ const index = () => {
             className='flex flex-col w-3/4 h-auto gap-1'
           >
             <Text
-              className='text-3xl/tight text-background font-poppins-semibold'
+              className='text-white text-3xl/tight font-poppins-semibold'
             >
               Hi {user?.name}
             </Text>
             <Text
-              className='text-sm/tight text-background font-poppins-light'
+              className='text-sm/tight text-white/80 font-poppins-light'
             >
               Let's manage your money
             </Text>
@@ -89,9 +90,10 @@ const index = () => {
         </View>
 
         {/* pie chart */}
-        <PieChartCard
-          
-        />
+        <PieChartCard/>
+
+        {/* recent transactions container */}
+        <RecentTransactionContainer/>
 
       </SafeWrapper>
     )

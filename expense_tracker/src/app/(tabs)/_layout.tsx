@@ -8,7 +8,7 @@ const _layout = () => {
         <Tabs
             screenOptions={{
                 headerShown: false,
-                tabBarActiveTintColor: '#3b82f6',
+                tabBarActiveTintColor: '#1253ed',
                 tabBarStyle: {
                     height: 4 * 20,
                     paddingTop: 4 * 2,
@@ -24,7 +24,7 @@ const _layout = () => {
                     tabBarIcon: ({color, focused}) => (
                         <DynamicIcon
                             name='Home'
-                            color={focused ? color : '#94a3b8'}
+                            color={focused ? color : '#767ABC'}
                             strokeWidth={1.2}
                         />
                     )
@@ -37,7 +37,7 @@ const _layout = () => {
                     tabBarIcon: ({color, focused}) => (
                         <DynamicIcon
                             name='SquareText'
-                            color={focused ? color : '#94a3b8'}
+                            color={focused ? color : '#767ABC'}
                             strokeWidth={1.2}
                         />
                     )
@@ -50,7 +50,7 @@ const _layout = () => {
                     tabBarIcon: ({color, focused}) => (
                         <DynamicIcon
                             name='ChartColumnBig'
-                            color={focused ? color : '#94a3b8'}
+                            color={focused ? color : '#767ABC'}
                             strokeWidth={1.2}
                         />
                     )
@@ -63,7 +63,7 @@ const _layout = () => {
                     tabBarIcon: ({color, focused}) => (
                         <DynamicIcon
                             name='Settings'
-                            color={focused ? color : '#94a3b8'}
+                            color={focused ? color : '#767ABC'}
                             strokeWidth={1.2}
                         />
                     )

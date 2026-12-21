@@ -1,8 +1,8 @@
 interface DataItem {
-    id: number;
-    value: number;
-    color: string;
-    category: string;
+  id: number;
+  value: number;
+  color: string;
+  category: string;
 }
 
 export interface CategorySummary {
