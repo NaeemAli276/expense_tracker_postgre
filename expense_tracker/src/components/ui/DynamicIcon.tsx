@@ -14,7 +14,12 @@ import {
     Wallet,
     Home,
     SquareText,
-    ChartColumnBig
+    ChartColumnBig, 
+    Hamburger,
+    CarFront,
+    ShoppingCart,
+    Gamepad2,
+    ClipboardList
 } from 'lucide-react-native';
 import type { LucideProps } from 'lucide-react-native';
 
@@ -35,7 +40,12 @@ const iconMap = {
     Wallet,
     Home,
     SquareText,
-    ChartColumnBig
+    ChartColumnBig,
+    Hamburger,
+    CarFront,
+    ShoppingCart,
+    Gamepad2,
+    ClipboardList
 } as const;
 
 type IconName = keyof typeof iconMap;

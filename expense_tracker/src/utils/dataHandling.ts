@@ -36,3 +36,29 @@ export function getUniqueCategories(items: DataItem[]): CategorySummary[] {
     percentage: grandTotal > 0 ? (entry.total / grandTotal) * 100 : 0,
   }));
 }
+
+export function formatGBP(amount: number) {
+
+  const gbpFormatter = new Intl.NumberFormat('en-GB', {
+    style: 'currency',
+    currency: 'GBP',
+  });
+
+  return gbpFormatter.format(amount);
+
+} 
+
+export function formatDate(dateString: string) {
+
+  const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
+  const [year, month, day] = dateString.split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return dateFormatter.format(date);
+
+}

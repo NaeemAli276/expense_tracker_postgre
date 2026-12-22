@@ -7,7 +7,7 @@ export type User = {
 export type Expense = {
     id: number
     amount: number
-    description: number | null
+    description: string | null
     expense_date: string,
     category: {
         id: number
