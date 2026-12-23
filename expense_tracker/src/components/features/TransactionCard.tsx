@@ -4,12 +4,19 @@ import { Expense } from '@/constants/types'
 import DynamicIcon from '../ui/DynamicIcon'
 import { formatDate, formatGBP } from '@/utils/dataHandling'
 
-const TransactionCard: React.FC<Expense> = ({
+interface TransactionCardProps extends Expense {
+    index?: number | null,
+    listLength?: number | null
+}
+
+const TransactionCard: React.FC<TransactionCardProps> = ({
     id,
     amount,
     description,
     expense_date,
-    category
+    category,
+    index,
+    listLength
 }) => {
 
     const handleIcon = (name: string): any => {
@@ -31,7 +38,18 @@ const TransactionCard: React.FC<Expense> = ({
 
     return (
         <View
-            className='flex flex-row items-center justify-between w-full h-auto p-2 px-3 border rounded-md border-grayLight'
+            className={`flex flex-row items-center justify-between w-full h-auto p-2 px-2.5 border rounded-md border-grayLight
+                ${
+                    index !== null && index === 0
+                    ?   'rounded-t-md rounded-b-none'
+                    :   'rounded-md'
+                }
+                ${
+                    index !== null && index === listLength - 1
+                    ?   'rounded-t-md rounded-b-none'
+                    :   'rounded-md'
+                }
+                `}
         >
             
             {/* icon, name and category */}
