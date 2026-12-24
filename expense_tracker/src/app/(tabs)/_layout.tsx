@@ -13,7 +13,9 @@ const _layout = () => {
                     height: 4 * 20,
                     paddingTop: 4 * 2,
                     display: 'flex',
-                    alignItems: 'center'
+                    alignItems: 'center',
+                    borderTopLeftRadius: 4 * 6,
+                    borderTopRightRadius: 4 * 6
                 }
             }}
         >

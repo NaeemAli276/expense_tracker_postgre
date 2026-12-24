@@ -100,6 +100,7 @@ const RecentTransactionContainer = () => {
                     />
                 )}
                 contentContainerClassName='flex flex-col gap-2'
+                showsVerticalScrollIndicator={false}
             />
 
         </View>

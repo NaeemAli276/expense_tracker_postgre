@@ -1,12 +1,13 @@
 import { View, Text } from 'react-native'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Expense } from '@/constants/types'
 import DynamicIcon from '../ui/DynamicIcon'
 import { formatDate, formatGBP } from '@/utils/dataHandling'
 
 interface TransactionCardProps extends Expense {
-    index?: number | null,
-    listLength?: number | null
+    isFirst?: boolean,
+    isLast?: boolean,
+    inTransactionScreen?: boolean
 }
 
 const TransactionCard: React.FC<TransactionCardProps> = ({
@@ -15,10 +16,12 @@ const TransactionCard: React.FC<TransactionCardProps> = ({
     description,
     expense_date,
     category,
-    index,
-    listLength
+    isFirst = false,
+    isLast = false,
+    inTransactionScreen = false
 }) => {
 
+    
     const handleIcon = (name: string): any => {
         
         switch (name) {
@@ -35,21 +38,20 @@ const TransactionCard: React.FC<TransactionCardProps> = ({
         }
 
     }
-
+    
     return (
         <View
-            className={`flex flex-row items-center justify-between w-full h-auto p-2 px-2.5 border rounded-md border-grayLight
+            className={`flex flex-row items-center justify-between w-full h-auto p-2 pr-2.5 bg-white
                 ${
-                    index !== null && index === 0
-                    ?   'rounded-t-md rounded-b-none'
-                    :   'rounded-md'
+                    inTransactionScreen === true
+                    ?   isFirst === true
+                        ?   'rounded-t-md rounded-b-none border-t border-x border-grayLight'
+                        :   isLast === true
+                            ?   'rounded-b-md border border-grayLight'
+                            :   'border-x border-grayLight border-t'
+                    :   'rounded-md border border-grayLight'
                 }
-                ${
-                    index !== null && index === listLength - 1
-                    ?   'rounded-t-md rounded-b-none'
-                    :   'rounded-md'
-                }
-                `}
+            `}
         >
             
             {/* icon, name and category */}
