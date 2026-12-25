@@ -19,7 +19,8 @@ import {
     CarFront,
     ShoppingCart,
     Gamepad2,
-    ClipboardList
+    ClipboardList,
+    Banknote
 } from 'lucide-react-native';
 import type { LucideProps } from 'lucide-react-native';
 
@@ -45,7 +46,8 @@ const iconMap = {
     CarFront,
     ShoppingCart,
     Gamepad2,
-    ClipboardList
+    ClipboardList,
+    Banknote
 } as const;
 
 type IconName = keyof typeof iconMap;

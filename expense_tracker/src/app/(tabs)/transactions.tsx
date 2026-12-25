@@ -17,7 +17,9 @@ const transactions = () => {
   const [search_query, set_search_query] = useState<string>('')
   const [is_search_active, set_is_search_active] = useState<boolean>(false)
 
-  const filterBtns: string[] = ['All', 'Income', 'Expenses']
+  const [filtered_results, set_filtered_results] = useState<Expense[]>([])
+
+  // const filterBtns: string[] = ['All', 'Income', 'Expenses']
 
   const transactions: Expense[] = [
     {
@@ -70,10 +72,20 @@ const transactions = () => {
         name: 'Other'
       }
     },
+    {
+      id: 5,
+      amount: 50,
+      description: 'Work',
+      expense_date: '2026-12-21',
+      category: {
+        id: 5,
+        name: 'Income'
+      }
+    },
 
     
     {
-      id: 0,
+      id: 6,
       amount: 23,
       description: 'Ocarina Of Time',
       expense_date: '2026-11-14',
@@ -83,7 +95,7 @@ const transactions = () => {
       }
     },
     {
-      id: 1,
+      id: 7,
       amount: 7.5,
       description: 'Sensations',
       expense_date: '2026-11-15',
@@ -93,7 +105,7 @@ const transactions = () => {
       }
     },
     {
-      id: 2,
+      id: 8,
       amount: 6.23,
       description: 'Uber',
       expense_date: '2026-11-11',
@@ -103,7 +115,7 @@ const transactions = () => {
       }
     },
     {
-      id: 3,
+      id: 9,
       amount: 30,
       description: 'New shoes',
       expense_date: '2026-11-17',
@@ -113,13 +125,23 @@ const transactions = () => {
       }
     },
     {
-      id: 4,
+      id: 10,
       amount: 80,
       description: 'HMRC',
       expense_date: '2026-11-19',
       category: {
         id: 4,
         name: 'Other'
+      }
+    },
+    {
+      id: 11,
+      amount: 210,
+      description: 'Work',
+      expense_date: '2026-12-21',
+      category: {
+        id: 5,
+        name: 'Income'
       }
     },
     
@@ -162,6 +184,7 @@ const transactions = () => {
     if (is_search_active) {
       set_is_search_active(false)
       set_search_query('')      
+      set_filtered_results([])
     }
     else {
       set_is_search_active(true)
@@ -169,11 +192,20 @@ const transactions = () => {
 
   }
 
+  const handle_search_change = (query: string): void => {
+
+    set_search_query(query)
+
+    const results = transactions.filter((expense) => expense.description === query)
+
+    set_filtered_results(results)
+  }
+
   return (
     <SafeWrapper>
       
       <View
-        className={`absolute top-0 left-0 ${is_search_active ? 'h-60' : 'h-44'} bg-blue w-[28rem]`}
+        className={`absolute top-0 left-0 ${is_search_active ? 'h-48' : 'h-32'} bg-blue w-[28rem]`}
       >
       </View>
 
@@ -230,36 +262,40 @@ const transactions = () => {
           className='pb-2.5 pl-12 text-white rounded-md font-poppins-regular bg-white/50'
           placeholder='Search...'
           value={search_query}
-          onChangeText={(text: string) => set_search_query(text)}
+          onChangeText={(text: string) => handle_search_change(text)}
         />
 
       </View>
 
-      {/* filter btns list */}
-      <FlatList
-        data={filterBtns}
-        keyExtractor={(item) => item.toString()}
-        renderItem={({ item }) => (
-          <Pressable
-            className={`p-1.5 pb-1  px-4 rounded-full shadow shadow-dark ${selected_filter === item ? 'bg-white' : 'bg-white/60'}`}
-            onPress={() => set_selected_filter(item)}
-          >
-            <Text
-              className={`font-poppins-regular ${selected_filter === item ? 'text-blue' : 'text-dark'}`}
-            >
-              {item}
-            </Text>
-          </Pressable>
-        )}
-        contentContainerClassName='flex flex-row items-center gap-2 h-auto py-2 mb-2'
-      />
-
       {
         is_search_active
         ? <View
-            className='flex'
+            className='flex w-full h-full pt-8'
           >
-          
+            <FlatList
+              data={filtered_results}
+              keyExtractor={(item) => item.id.toString()}
+              renderItem={({ item, index }) => {
+
+                const isFirst = index === 0
+                const isLast = index === filtered_results.length -1  
+
+                return (
+                  <TransactionCard
+                    id={item.id}
+                    amount={item.amount}
+                    description={item.description}
+                    expense_date={item.expense_date}
+                    category={item.category}
+                    isFirst={isFirst}
+                    isLast={isLast}
+                    inTransactionScreen={true}
+                  />
+                )
+                
+              }}
+              contentContainerClassName='flex w-full h-3/4 items-start justify-start'
+            />
           </View>
         : <SectionList // transaction cards
             sections={sections}
@@ -267,7 +303,7 @@ const transactions = () => {
             // stickySectionHeadersEnabled={true} 
             renderSectionHeader={({ section: {title} }) => (
               <Text
-                className='py-3 pt-5 text-xl font-poppins-medium text-dark'
+                className='py-3 pt-8 text-xl font-poppins-medium text-dark'
               >
                 {title}
               </Text>

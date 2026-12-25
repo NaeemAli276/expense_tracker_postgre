@@ -35,6 +35,8 @@ const TransactionCard: React.FC<TransactionCardProps> = ({
                 return 'Gamepad2'
             case 'Other':
                 return 'ClipboardList'
+            case 'Income':
+                return 'Banknote'
         }
 
     }
