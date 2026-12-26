@@ -91,9 +91,9 @@ const TransactionCard: React.FC<TransactionCardProps> = ({
                 className='flex flex-col items-end w-2/5 h-auto'
             >
                 <Text
-                    className='text-rose-500 font-poppins-medium text-base/tight'
+                    className={`${amount < 0 ? 'text-rose-500' : 'text-green-600'} font-poppins-medium text-base/tight`}
                 >
-                    -{formatGBP(amount)}
+                    {formatGBP(amount)}
                 </Text>
                 <Text
                     className='text-xs/tight text-gray/80 font-poppins-regular'

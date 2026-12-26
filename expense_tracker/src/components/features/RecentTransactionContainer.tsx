@@ -11,7 +11,7 @@ const RecentTransactionContainer = () => {
     const transactions: Expense[] = [
         {
             id: 0,
-            amount: 23,
+            amount: -23,
             description: 'Ocarina Of Time',
             expense_date: '2026-12-14',
             category: {
@@ -21,7 +21,7 @@ const RecentTransactionContainer = () => {
         },
         {
             id: 1,
-            amount: 7.5,
+            amount: -7.5,
             description: 'Sensations',
             expense_date: '2026-12-15',
             category: {
@@ -31,7 +31,7 @@ const RecentTransactionContainer = () => {
         },
         {
             id: 2,
-            amount: 6.23,
+            amount: -6.23,
             description: 'Uber',
             expense_date: '2026-12-11',
             category: {
@@ -41,7 +41,7 @@ const RecentTransactionContainer = () => {
         },
         {
             id: 3,
-            amount: 30,
+            amount: -30,
             description: 'New shoes',
             expense_date: '2026-12-17',
             category: {
@@ -51,7 +51,7 @@ const RecentTransactionContainer = () => {
         },
         {
             id: 4,
-            amount: 80,
+            amount: -80,
             description: 'HMRC',
             expense_date: '2026-12-19',
             category: {

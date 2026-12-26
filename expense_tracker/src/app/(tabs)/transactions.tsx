@@ -12,19 +12,10 @@ type Section = {
 
 const transactions = () => {
   
-  const [selected_filter, set_selected_filter] = useState<string>('All')
-
-  const [search_query, set_search_query] = useState<string>('')
-  const [is_search_active, set_is_search_active] = useState<boolean>(false)
-
-  const [filtered_results, set_filtered_results] = useState<Expense[]>([])
-
-  // const filterBtns: string[] = ['All', 'Income', 'Expenses']
-
   const transactions: Expense[] = [
     {
       id: 0,
-      amount: 23,
+      amount: -23,
       description: 'Ocarina Of Time',
       expense_date: '2026-12-14',
       category: {
@@ -34,7 +25,7 @@ const transactions = () => {
     },
     {
       id: 1,
-      amount: 7.5,
+      amount: -7.5,
       description: 'Sensations',
       expense_date: '2026-12-15',
       category: {
@@ -44,7 +35,7 @@ const transactions = () => {
     },
     {
       id: 2,
-      amount: 6.23,
+      amount: -6.23,
       description: 'Uber',
       expense_date: '2026-12-11',
       category: {
@@ -54,7 +45,7 @@ const transactions = () => {
     },
     {
       id: 3,
-      amount: 30,
+      amount: -30,
       description: 'New shoes',
       expense_date: '2026-12-17',
       category: {
@@ -64,7 +55,7 @@ const transactions = () => {
     },
     {
       id: 4,
-      amount: 80,
+      amount: -80,
       description: 'HMRC',
       expense_date: '2026-12-19',
       category: {
@@ -76,7 +67,7 @@ const transactions = () => {
       id: 5,
       amount: 50,
       description: 'Work',
-      expense_date: '2026-12-21',
+      expense_date: '2026-12-01',
       category: {
         id: 5,
         name: 'Income'
@@ -86,7 +77,7 @@ const transactions = () => {
     
     {
       id: 6,
-      amount: 23,
+      amount: -23,
       description: 'Ocarina Of Time',
       expense_date: '2026-11-14',
       category: {
@@ -96,7 +87,7 @@ const transactions = () => {
     },
     {
       id: 7,
-      amount: 7.5,
+      amount: -7.5,
       description: 'Sensations',
       expense_date: '2026-11-15',
       category: {
@@ -106,7 +97,7 @@ const transactions = () => {
     },
     {
       id: 8,
-      amount: 6.23,
+      amount: -6.23,
       description: 'Uber',
       expense_date: '2026-11-11',
       category: {
@@ -116,7 +107,7 @@ const transactions = () => {
     },
     {
       id: 9,
-      amount: 30,
+      amount: -30,
       description: 'New shoes',
       expense_date: '2026-11-17',
       category: {
@@ -126,7 +117,7 @@ const transactions = () => {
     },
     {
       id: 10,
-      amount: 80,
+      amount: -80,
       description: 'HMRC',
       expense_date: '2026-11-19',
       category: {
@@ -138,7 +129,7 @@ const transactions = () => {
       id: 11,
       amount: 210,
       description: 'Work',
-      expense_date: '2026-12-21',
+      expense_date: '2026-11-01',
       category: {
         id: 5,
         name: 'Income'
@@ -146,6 +137,15 @@ const transactions = () => {
     },
     
   ]
+
+  const [selected_filter, set_selected_filter] = useState<string>('All')
+
+  const [search_query, set_search_query] = useState<string>('')
+  const [is_search_active, set_is_search_active] = useState<boolean>(false)
+
+  const [filtered_results, set_filtered_results] = useState<Expense[]>(transactions)
+
+  const filterBtns: string[] = ['All', 'Income', 'Expenses']
 
   const groupByMonth = (transactions: Expense[]): Section[] => {
     // Sort newest first so both sections and items are ordered properly
@@ -201,17 +201,32 @@ const transactions = () => {
     set_filtered_results(results)
   }
 
+  const handle_filter_change = (option: string): Expense[] => {
+
+    set_selected_filter(option)
+
+    if (option === 'Income') {
+      return transactions.filter((expense) => expense.amount > 0)
+    }
+    else if (option === 'Expenses') {
+      return transactions.filter((expense) => expense.amount < 0)
+    }
+
+    return transactions
+
+  }
+
   return (
     <SafeWrapper>
       
       <View
-        className={`absolute top-0 left-0 ${is_search_active ? 'h-48' : 'h-32'} bg-blue w-[28rem]`}
+        className={`absolute top-0 left-0 ${is_search_active ? 'h-60' : 'h-44'} bg-blue w-[28rem] z-10`}
       >
       </View>
 
       {/* title and search btn */}
       <View
-        className='flex flex-row items-center justify-between w-full h-auto'
+        className='z-20 flex flex-row items-center justify-between w-full h-auto'
       >
 
         <Text
@@ -246,7 +261,7 @@ const transactions = () => {
 
       {/* Search bar */}
       <View
-        className={`${is_search_active ? 'flex' : 'hidden'} relative z-10 flex w-full h-auto`}
+        className={`${is_search_active ? 'flex' : 'hidden'} relative z-20 flex w-full h-auto`}
       >
         <View
           className='absolute top-2.5 left-3'
@@ -265,6 +280,30 @@ const transactions = () => {
           onChangeText={(text: string) => handle_search_change(text)}
         />
 
+      </View>
+
+      {/* filter btns */}
+      <View
+        className='z-20 flex w-full h-auto pt-1'
+      >
+        <FlatList
+          data={filterBtns}
+          keyExtractor={(item) => item.toString()}
+          renderItem={({ item }) => (
+            <Pressable
+              className={`w-auto p-2 px-4 pb-1 rounded-full ${item === selected_filter ? 'bg-lightBlue' : 'bg-white/70'}`}
+              onPress={() => handle_filter_change()}
+            >
+              <Text
+                className={`${item === selected_filter ? 'text-blue' : 'text-dark'} font-poppins-regular`}
+              >
+                {item}
+              </Text>
+            </Pressable>
+          )}
+          horizontal
+          contentContainerClassName='flex flex-row w-auto h-auto gap-2'
+        />
       </View>
 
       {

@@ -44,7 +44,12 @@ export function formatGBP(amount: number) {
     currency: 'GBP',
   });
 
-  return gbpFormatter.format(amount);
+  if (amount < 0) {
+    return `${gbpFormatter.format(amount)}`
+  }
+  else {
+    return `+${gbpFormatter.format(amount)}`
+  }
 
 } 
 
