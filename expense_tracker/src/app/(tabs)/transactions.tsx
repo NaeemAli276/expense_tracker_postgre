@@ -143,8 +143,26 @@ const transactions = () => {
   const [search_query, set_search_query] = useState<string>('')
   const [is_search_active, set_is_search_active] = useState<boolean>(false)
 
-  const [filtered_results, set_filtered_results] = useState<Expense[]>(transactions)
+  // handles the filtering of transactions
+  const filtered_results = useMemo<Expense[]>(() => {
+    const q = search_query.trim().toLowerCase();
 
+    return transactions.filter((expense) => {
+      // 1. Filter by type (All / Income / Expenses)
+      if (selected_filter === 'Income' && expense.amount <= 0) return false;
+      if (selected_filter === 'Expenses' && expense.amount >= 0) return false;
+
+      // 2. Filter by search query (matches description or category name)
+      if (q) {
+        const inDescription = expense.description?.toLowerCase().includes(q);
+        const inCategory = expense.category.name?.toLowerCase().includes(q);
+        if (!inDescription && !inCategory) return false;
+      }
+
+      return true;
+    });
+  }, [transactions, search_query, selected_filter]);
+  
   const filterBtns: string[] = ['All', 'Income', 'Expenses']
 
   const groupByMonth = (transactions: Expense[]): Section[] => {
@@ -177,44 +195,22 @@ const transactions = () => {
     }));
   };
 
-  const sections = groupByMonth(transactions)
-
   const toggle_search = (): void => {
-    
-    if (is_search_active) {
-      set_is_search_active(false)
-      set_search_query('')      
-      set_filtered_results([])
-    }
-    else {
-      set_is_search_active(true)
-    }
-
+    set_is_search_active((prev) => !prev);
+    set_search_query('');
   }
 
   const handle_search_change = (query: string): void => {
-
     set_search_query(query)
-
-    const results = transactions.filter((expense) => expense.description === query)
-
-    set_filtered_results(results)
   }
 
-  const handle_filter_change = (option: string): Expense[] => {
-
+  const handle_filter_change = (option: string): void => {
     set_selected_filter(option)
-
-    if (option === 'Income') {
-      return transactions.filter((expense) => expense.amount > 0)
-    }
-    else if (option === 'Expenses') {
-      return transactions.filter((expense) => expense.amount < 0)
-    }
-
-    return transactions
-
   }
+
+  const sections = useMemo(
+    () => groupByMonth(filtered_results)
+  , [filtered_results])
 
   return (
     <SafeWrapper>
@@ -292,7 +288,7 @@ const transactions = () => {
           renderItem={({ item }) => (
             <Pressable
               className={`w-auto p-2 px-4 pb-1 rounded-full ${item === selected_filter ? 'bg-lightBlue' : 'bg-white/70'}`}
-              onPress={() => handle_filter_change()}
+              onPress={() => handle_filter_change(item)}
             >
               <Text
                 className={`${item === selected_filter ? 'text-blue' : 'text-dark'} font-poppins-regular`}
@@ -306,69 +302,75 @@ const transactions = () => {
         />
       </View>
 
-      {
-        is_search_active
-        ? <View
-            className='flex w-full h-full pt-8'
+      <SectionList // transaction cards
+        sections={sections}
+        keyExtractor={(item, index) => `${item.id}-${item.expense_date}-${index}`}
+        // stickySectionHeadersEnabled={true} 
+        renderSectionHeader={({ section: {title} }) => (
+          <Text
+            className='py-3 pt-8 text-xl font-poppins-medium text-dark'
           >
-            <FlatList
-              data={filtered_results}
-              keyExtractor={(item) => item.id.toString()}
-              renderItem={({ item, index }) => {
+            {title}
+          </Text>
+        )}
+        renderItem={({ item, index, section }) => {
+          
+          const isFirst = index === 0
+          const isLast = index === section.data.length -1
 
-                const isFirst = index === 0
-                const isLast = index === filtered_results.length -1  
-
-                return (
-                  <TransactionCard
-                    id={item.id}
-                    amount={item.amount}
-                    description={item.description}
-                    expense_date={item.expense_date}
-                    category={item.category}
-                    isFirst={isFirst}
-                    isLast={isLast}
-                    inTransactionScreen={true}
-                  />
-                )
-                
-              }}
-              contentContainerClassName='flex w-full h-3/4 items-start justify-start'
+          return (
+            <TransactionCard
+              id={item.id}
+              amount={item.amount}
+              description={item.description}
+              expense_date={item.expense_date}
+              category={item.category}
+              isFirst={isFirst}
+              isLast={isLast}
+              inTransactionScreen={true}
             />
-          </View>
-        : <SectionList // transaction cards
-            sections={sections}
-            keyExtractor={(item, index) => `${item.id}-${item.expense_date}-${index}`}
-            // stickySectionHeadersEnabled={true} 
-            renderSectionHeader={({ section: {title} }) => (
-              <Text
-                className='py-3 pt-8 text-xl font-poppins-medium text-dark'
-              >
-                {title}
-              </Text>
-            )}
-            renderItem={({ item, index, section }) => {
-              
-              const isFirst = index === 0
-              const isLast = index === section.data.length -1
+          )
+        }}
+        contentContainerClassName='flex flex-col pb-32 rounded-md'
+        showsVerticalScrollIndicator={false}
+        ListEmptyComponent={
+          <View
+            className='flex flex-col items-center justify-center w-full h-full gap-3'
+          >
+            
+            <DynamicIcon
+              name='Ghost'
+              size={80}
+              strokeWidth={1.2}
+              color={'#767ABC'}
+            />
 
-              return (
-                <TransactionCard
-                  id={item.id}
-                  amount={item.amount}
-                  description={item.description}
-                  expense_date={item.expense_date}
-                  category={item.category}
-                  isFirst={isFirst}
-                  isLast={isLast}
-                  inTransactionScreen={true}
-                />
-              )
-            }}
-            contentContainerClassName='flex flex-col pb-32 rounded-md'
-            showsVerticalScrollIndicator={false}
-          />
-      }
+            <View
+              className='flex flex-col w-auto h-auto gap-1'
+            >
+              <Text
+                className='text-2xl font-poppins-semibold text-dark'
+              >
+                No Transactions
+              </Text>
+              <Text>
+                You currently have no tasks, press the button to start adding tasks
+              </Text>
+
+              <View>
+                <TouchableOpacity>
+                  <DynamicIcon
+                    name='Plus'
+                    
+                  />
+                </TouchableOpacity>
+              </View>
+
+            </View>
+
+          </View>
+        }
+      />
 
     </SafeWrapper>
   )
