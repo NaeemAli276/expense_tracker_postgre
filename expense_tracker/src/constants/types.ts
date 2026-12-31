@@ -14,3 +14,11 @@ export type Expense = {
         name: string
     }
 }
+
+export type DateFormat = 'This week' | 'This month' | 'Last 6 months' | 'This year';
+
+export type BarDatum = {
+    value: number;
+    label: string;
+    frontColor?: string;
+};

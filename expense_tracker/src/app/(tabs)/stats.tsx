@@ -1,6 +1,6 @@
 import { View, Text } from 'react-native'
 import React from 'react'
-import mockData from '../../mockData'
+import { mockData } from '../../mockData.js'
 import SafeWrapper from '@/components/ui/SafeWrapper'
 import StatisticBarChart from '@/components/features/StatisticBarChart'
 
@@ -25,7 +25,9 @@ const stats = () => {
         </Text>
       </View>
 
-      <StatisticBarChart/>
+      <StatisticBarChart
+        data={mockData}
+      />
 
 
     </SafeWrapper>    
