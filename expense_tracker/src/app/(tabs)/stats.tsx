@@ -3,6 +3,7 @@ import React from 'react'
 import { mockData } from '../../mockData.js'
 import SafeWrapper from '@/components/ui/SafeWrapper'
 import StatisticBarChart from '@/components/features/StatisticBarChart'
+import { ScrollView } from 'react-native'
 
 const stats = () => {
   
@@ -25,10 +26,14 @@ const stats = () => {
         </Text>
       </View>
 
-      <StatisticBarChart
-        data={mockData}
-      />
-
+      <ScrollView
+        className='flex flex-col flex-1 w-full h-full p-0.5'
+        showsVerticalScrollIndicator={false}
+      >
+        <StatisticBarChart
+          data={mockData}
+        />
+      </ScrollView>    
 
     </SafeWrapper>    
   )

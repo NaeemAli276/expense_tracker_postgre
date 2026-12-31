@@ -15,7 +15,7 @@ export type Expense = {
     }
 }
 
-export type DateFormat = 'This week' | 'This month' | 'Last 6 months' | 'This year';
+export type DateFormat = 'This week' | 'This month' | 'Last 6 mon';
 
 export type BarDatum = {
     value: number;

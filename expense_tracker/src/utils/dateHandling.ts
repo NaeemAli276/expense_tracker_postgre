@@ -32,39 +32,31 @@ function endOfYear(date: Date): Date {
 }
 
 // Sum income/expense within [start, end]
-function sumInRange(
-  expenses: Expense[],
-  start: Date,
-  end: Date
-): { income: number; expense: number } {
-  let income = 0;
+function sumExpenseInRange(expenses: Expense[], start: Date, end: Date): number {
   let expense = 0;
   for (const e of expenses) {
+    if (e.amount >= 0) continue; // skip income
     const d = parseDate(e.expense_date);
     if (d >= start && d <= end) {
-      if (e.amount >= 0) income += e.amount;
-      else expense += Math.abs(e.amount);
+      expense += Math.abs(e.amount);
     }
   }
-  return { income, expense };
+  return expense;
 }
 
 export function buildBarChartData(
   expenses: Expense[],
   format: DateFormat,
   now: Date = new Date(),
-  colors?: { positive?: string; negative?: string }
+  colors?: { bar?: string }
 ): BarDatum[] {
-  const posColor = colors?.positive ?? '#1253ed';
-  const negColor = colors?.negative ?? '#03369D';
+  const barColor = colors?.bar ?? '#03369D';
 
-  // Helper: push a net-amount bar
-  const pushNetBar = (result: BarDatum[], label: string, income: number, expense: number) => {
-    const net = income - expense;
+  const pushBar = (result: BarDatum[], label: string, expense: number) => {
     result.push({
-      value: Math.abs(net),
+      value: expense,
       label,
-      frontColor: net >= 0 ? posColor : negColor,
+      frontColor: barColor,
     });
   };
 
@@ -82,8 +74,8 @@ export function buildBarChartData(
         const dayEnd = new Date(dayStart);
         dayEnd.setHours(23, 59, 59, 999);
 
-        const { income, expense } = sumInRange(expenses, dayStart, dayEnd);
-        pushNetBar(result, dayLabels[i], income, expense);
+        const expense = sumExpenseInRange(expenses, dayStart, dayEnd);
+        pushBar(result, dayLabels[i], expense);
       }
       return result;
     }
@@ -104,13 +96,13 @@ export function buildBarChartData(
       ranges.forEach(([fromDay, toDay], idx) => {
         const s = new Date(monthStart.getFullYear(), monthStart.getMonth(), fromDay, 0, 0, 0, 0);
         const e = new Date(monthStart.getFullYear(), monthStart.getMonth(), toDay, 23, 59, 59, 999);
-        const { income, expense } = sumInRange(expenses, s, e);
-        pushNetBar(result, `W${idx + 1}`, income, expense);
+        const expense = sumExpenseInRange(expenses, s, e);
+        pushBar(result, `W${idx + 1}`, expense);
       });
       return result;
     }
 
-    case 'Last 6 months': {
+    case 'Last 6 mon': {
       // 6 bars: last 6 calendar months
       const result: BarDatum[] = [];
       const base = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -119,23 +111,8 @@ export function buildBarChartData(
         const monthStart = new Date(base.getFullYear(), base.getMonth() - i, 1);
         const monthEnd = endOfMonth(monthStart);
         const label = monthStart.toLocaleString('en-US', { month: 'short' });
-        const { income, expense } = sumInRange(expenses, monthStart, monthEnd);
-        pushNetBar(result, label, income, expense);
-      }
-      return result;
-    }
-
-    case 'This year': {
-      // 12 bars: Jan ... Dec
-      const result: BarDatum[] = [];
-      const year = now.getFullYear();
-
-      for (let m = 0; m < 12; m++) {
-        const monthStart = new Date(year, m, 1);
-        const monthEnd = endOfMonth(monthStart);
-        const label = monthStart.toLocaleString('en-US', { month: 'short' });
-        const { income, expense } = sumInRange(expenses, monthStart, monthEnd);
-        pushNetBar(result, label, income, expense);
+        const expense = sumExpenseInRange(expenses, monthStart, monthEnd);
+        pushBar(result, label, expense);
       }
       return result;
     }
