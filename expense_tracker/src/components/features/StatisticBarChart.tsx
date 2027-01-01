@@ -83,36 +83,20 @@ const StatisticBarChart: React.FC<StatisticBarChart> = ({
                 <View
                     className={`${is_dropdown_active ? 'flex' : 'hidden'} w-40 h-auto bg-white shadow shadow-dark absolute top-12 left-0 z-10 rounded-md`}
                 >
-                    <TouchableOpacity
-                        className='w-full h-auto p-2 px-3 hover:bg-slate-400'
-                        onPress={() => handle_select_date_format(date_formats[0])}
-                    >
-                        <Text
-                            className='text-sm text-dark font-poppins-regular'
-                        >
-                            {date_formats[0]}
-                        </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        className='w-full h-auto p-2 px-3 hover:bg-slate-400'
-                        onPress={() => handle_select_date_format(date_formats[1])}
-                    >
-                        <Text
-                            className='text-sm text-dark font-poppins-regular'
-                        >
-                            {date_formats[1]}
-                        </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        className='w-full h-auto p-2 px-3 hover:bg-slate-400'
-                        onPress={() => handle_select_date_format(date_formats[2])}
-                    >
-                        <Text
-                            className='text-sm text-dark font-poppins-regular'
-                        >
-                            {date_formats[2]}
-                        </Text>
-                    </TouchableOpacity>
+                    {
+                        date_formats.map((item) => (
+                            <TouchableOpacity
+                                className='w-full h-auto p-2 px-3 hover:bg-slate-400'
+                                onPress={() => handle_select_date_format(item)}
+                            >
+                                <Text
+                                    className='text-sm text-dark font-poppins-regular'
+                                >
+                                    {item}
+                                </Text>
+                            </TouchableOpacity>       
+                        ))
+                    }
                 </View>
 
                 {/* keys */}

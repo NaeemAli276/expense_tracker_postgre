@@ -23,7 +23,7 @@ const StatsPieCard = () => {
     const handle_select_date_format = (format: DateFormat): void => {
         set_selected_date_format(format)
         set_is_dropdown_active(false)
-        set_sum(sumByCategory(mockData, selected_date_format, date))
+        set_sum(sumByCategory(mockData, format, date))
     }
 
     useEffect(() => {
@@ -105,198 +105,99 @@ const StatsPieCard = () => {
 
             </View>
 
-            {/* piechart */}
-            <View
-                className='relative flex flex-row items-start justify-start w-full h-auto gap-4 pl-1'
-            >
-                
-                <View
-                    className='flex flex-col items-center justify-center absolute z-20 bg-white size-20 top-[1.8rem] left-8 rounded-full'
-                >
-                    <Text
-                        className='text-center text-base/tight text-dark font-poppins-medium'
+            {
+                sum.length <= 0
+                ?   <View
+                        className='flex items-center justify-center w-full gap-3 min-h-44'
                     >
-                        £{sum?.reduce((sum, item) => sum + item.value, 0)}
-                    </Text>
-                    <Text
-                        className='text-xs text-dark/80 font-poppins-regular'
-                    >
-                        Total
-                    </Text>
-                </View>
-                <PieChart
-                    donut
-                    data={sum}
-                    innerCircleColor={'#ffffff'}
-                    radius={60}
-                    innerRadius={40}
-                />
-
-                {/* list of category would have been better to use Flatlist */}
-                <View
-                    className='flex flex-col gap-2'
-                >
-                    {/* item 1 */}
-                    <View
-                        className='flex flex-row items-center w-auto gap-2'
-                    >
-                        <View 
-                            className={`size-3 rounded`}
-                            style={{
-                                backgroundColor: sum[0]?.color ?? '#1253ed'
-                            }}    
-                        ></View>
                         <View
-                            className='flex flex-row items-center justify-between w-full pr-[12.25rem]'
+                            className='w-auto h-auto p-2 rounded-full bg-lightBlue'
+                        >
+                            <DynamicIcon
+                                name='BanknoteX'
+                                strokeWidth={1.2}
+                                color={'#03369D'}
+                                size={48}
+                            />
+                        </View>
+                        <View
+                            className='flex flex-col w-auto h-auto gap-0'
                         >
                             <Text
-                                className='text-sm text-dark font-poppins-medium'
+                                className='text-lg text-center text-dark font-poppins-medium'
                             >
-                                {sum[0]?.category}
+                                No transactions
                             </Text>
                             <Text
-                                className='text-sm text-dark font-poppins-regular'
+                                className='text-sm text-center text-dark/60 font-poppins-regular'
                             >
-                                £{sum[0]?.value.toFixed(2)}
+                                We couldn't find any transactions.
                             </Text>
                         </View>
-                    </View>
-
-                    {/* item 2 */}
-                    <View
-                        className='flex flex-row items-center w-auto gap-2'
+                    </View>   
+                :   <View
+                        className='relative flex flex-row items-start justify-start w-full h-auto gap-4 pl-1'
                     >
-                        <View 
-                            className={`size-3 rounded`}
-                            style={{
-                                backgroundColor: sum[1]?.color ?? '#1253ed'
-                            }}    
-                        ></View>
+                        
                         <View
-                            className='flex flex-row items-center justify-between w-full pr-[12.25rem]'
+                            className='flex flex-col items-center justify-center absolute z-20 bg-white size-20 top-[1.8rem] left-8 rounded-full'
                         >
                             <Text
-                                className='text-sm text-dark font-poppins-medium'
+                                className='text-center text-base/tight text-dark font-poppins-medium'
                             >
-                                {sum[1]?.category}
+                                £{sum?.reduce((sum, item) => sum + item.value, 0)}
                             </Text>
                             <Text
-                                className='text-sm text-dark font-poppins-regular'
+                                className='text-xs text-dark/80 font-poppins-regular'
                             >
-                                £{sum[1]?.value.toFixed(2)}
+                                Total
                             </Text>
                         </View>
-                    </View>
+                        <PieChart
+                            donut
+                            data={sum}
+                            innerCircleColor={'#ffffff'}
+                            radius={60}
+                            innerRadius={40}
+                        />
 
-                    {/* item 3 */}
-                    <View
-                        className='flex flex-row items-center w-auto gap-2'
-                    >
-                        <View 
-                            className={`size-3 rounded`}
-                            style={{
-                                backgroundColor: sum[2]?.color ?? '#1253ed'
-                            }}    
-                        ></View>
                         <View
-                            className='flex flex-row items-center justify-between w-full pr-[12.25rem]'
+                            className='flex flex-col gap-2'
                         >
-                            <Text
-                                className='text-sm text-dark font-poppins-medium'
-                            >
-                                {sum[2]?.category}
-                            </Text>
-                            <Text
-                                className='text-sm text-dark font-poppins-regular'
-                            >
-                                £{sum[2]?.value.toFixed(2)}
-                            </Text>
+                            {
+                                sum.map((item) => (
+                                    <View
+                                        className='flex flex-row items-center w-auto gap-2'
+                                    >
+                                        <View 
+                                            className={`size-3 rounded`}
+                                            style={{
+                                                backgroundColor: item.color
+                                            }}    
+                                        ></View>
+                                        <View
+                                            className='flex flex-row items-center justify-between w-full pr-[12.25rem]'
+                                        >
+                                            <Text
+                                                className='text-sm text-dark/70 font-poppins-medium'
+                                            >
+                                                {item.category}
+                                            </Text>
+                                            <Text
+                                                className='text-sm text-dark font-poppins-regular'
+                                            >
+                                                £{item.value.toFixed(2)}
+                                            </Text>
+                                        </View>
+                                    </View>
+                                ))
+                            }
                         </View>
                     </View>
-
-                    {/* item 4 */}
-                    <View
-                        className='flex flex-row items-center w-auto gap-2'
-                    >
-                        <View 
-                            className={`size-3 rounded`}
-                            style={{
-                                backgroundColor: sum[3]?.color ?? '#1253ed'
-                            }}    
-                        ></View>
-                        <View
-                            className='flex flex-row items-center justify-between w-full pr-[12.25rem]'
-                        >
-                            <Text
-                                className='text-sm text-dark font-poppins-medium'
-                            >
-                                {sum[3]?.category}
-                            </Text>
-                            <Text
-                                className='text-sm text-dark font-poppins-regular'
-                            >
-                                £{sum[3]?.value.toFixed(2)}
-                            </Text>
-                        </View>
-                    </View>
-
-                    {/* item 5 */}
-                    <View
-                        className='flex flex-row items-center w-auto gap-2'
-                    >
-                        <View 
-                            className={`size-3 rounded`}
-                            style={{
-                                backgroundColor: sum[4]?.color ?? '#1253ed'
-                            }}    
-                        ></View>
-                        <View
-                            className='flex flex-row items-center justify-between w-full pr-[12.25rem]'
-                        >
-                            <Text
-                                className='text-sm text-dark font-poppins-medium'
-                            >
-                                {sum[4]?.category}
-                            </Text>
-                            <Text
-                                className='text-sm text-dark font-poppins-regular'
-                            >
-                                £{sum[4]?.value.toFixed(2)}
-                            </Text>
-                        </View>
-                    </View>
-
-                </View>
-                
-            </View>
+            }
 
         </View>
     )
 }
 
 export default StatsPieCard
-
-// <View
-//     className='flex flex-row items-center w-auto gap-2'
-// >
-//     <View 
-//         className={`w-4 h-4 rounded-md`}
-//         style={{
-//             backgroundColor: item.item.color
-//         }}    
-//     ></View>
-//     <View
-//         className='flex flex-row items-center justify-between w-full pr-8'
-//     >
-//         <Text
-//             className='text-sm text-dark font-poppins-medium'
-//         >
-//             {item.item.category}
-//         </Text>
-//         <Text
-//             className='text-sm text-dark font-poppins-regular'
-//         >
-//             £{item.item.total}
-//         </Text>
-//     </View>
-// </View>

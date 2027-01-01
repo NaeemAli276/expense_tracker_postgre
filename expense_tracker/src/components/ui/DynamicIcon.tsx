@@ -22,7 +22,8 @@ import {
     ClipboardList,
     Banknote,
     Ghost,
-    Plus
+    Plus,
+    BanknoteX
 } from 'lucide-react-native';
 import type { LucideProps } from 'lucide-react-native';
 
@@ -51,7 +52,8 @@ const iconMap = {
     ClipboardList,
     Banknote,
     Ghost,
-    Plus
+    Plus,
+    BanknoteX
 } as const;
 
 type IconName = keyof typeof iconMap;
