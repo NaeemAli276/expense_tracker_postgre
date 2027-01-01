@@ -4,6 +4,9 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme } from 'react-native';
 import { useFonts } from 'expo-font'
 import { useAuthStore } from '@/stores/authStore';
+import { LogBox } from 'react-native';
+
+LogBox.ignoreLogs([/.*/])
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();

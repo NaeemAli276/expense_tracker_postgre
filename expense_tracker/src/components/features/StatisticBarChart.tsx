@@ -4,7 +4,7 @@ import { BarChart } from 'react-native-gifted-charts'
 import { Expense } from '@/constants/types'
 import DynamicIcon from '../ui/DynamicIcon'
 import { DateFormat, BarDatum } from '../../constants/types'
-import { buildBarChartData } from '@/utils/dateHandling'
+import { buildBarChartData } from '@/utils/dataHandling'
 import Stats from '../../app/(tabs)/stats'
 
 interface StatisticBarChart {
@@ -50,13 +50,9 @@ const StatisticBarChart: React.FC<StatisticBarChart> = ({
     ? (usableWidth - barWidth * barCount) / (barCount - 1)
     : 0;
 
-    useEffect(() => {
-        console.log(filtered_data)
-    }, [filtered_data])
-
     return (
         <View
-            className='flex flex-col w-full h-auto gap-5 p-4 py-3 bg-white rounded-md shadow shadow-dark'
+            className='flex flex-col w-full h-[50%] gap-5 p-4 py-3 bg-white rounded-md shadow shadow-dark'
             onLayout={(e) => setContainerWidth(e.nativeEvent.layout.width)}
         >
             <View
@@ -87,22 +83,6 @@ const StatisticBarChart: React.FC<StatisticBarChart> = ({
                 <View
                     className={`${is_dropdown_active ? 'flex' : 'hidden'} w-40 h-auto bg-white shadow shadow-dark absolute top-12 left-0 z-10 rounded-md`}
                 >
-                    {/* <FlatList
-                        data={date_formats}
-                        keyExtractor={(item) => item.toString()}
-                        renderItem={({item}) => (
-                            <TouchableOpacity
-                                className='w-full h-auto p-2 px-3 hover:bg-slate-400'
-                                onPress={() => handle_select_date_format(item)}
-                            >
-                                <Text
-                                    className='text-sm text-dark font-poppins-regular'
-                                >
-                                    {item}
-                                </Text>
-                            </TouchableOpacity>
-                        )}
-                    /> */}
                     <TouchableOpacity
                         className='w-full h-auto p-2 px-3 hover:bg-slate-400'
                         onPress={() => handle_select_date_format(date_formats[0])}
@@ -125,12 +105,12 @@ const StatisticBarChart: React.FC<StatisticBarChart> = ({
                     </TouchableOpacity>
                     <TouchableOpacity
                         className='w-full h-auto p-2 px-3 hover:bg-slate-400'
-                        onPress={() => handle_select_date_format(date_formats[1])}
+                        onPress={() => handle_select_date_format(date_formats[2])}
                     >
                         <Text
                             className='text-sm text-dark font-poppins-regular'
                         >
-                            {date_formats[1]}
+                            {date_formats[2]}
                         </Text>
                     </TouchableOpacity>
                 </View>

@@ -22,3 +22,24 @@ export type BarDatum = {
     label: string;
     frontColor?: string;
 };
+
+export interface DataItem {
+    id: number;
+    value: number;
+    color: string;
+    category: string;
+}
+
+export interface CategorySummary {
+    category: string;
+    color: string;
+    total: number;
+    percentage: number;
+}
+
+export type CategoryOutput = {
+    id: number;
+    value: number;
+    color: string;
+    category: string;
+};
