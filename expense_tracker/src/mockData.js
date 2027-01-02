@@ -157,14 +157,15 @@ export const mockData = [
         'id': 2,
     'name': 'Shopping'}
     },
-{
-    'id': 17,
-    'amount': -41.95,
-    'description': 'Chess set',
-    'expense_date': '2026-11-24',
-    'category': {
-        'id': 3,
-    'name': 'Hobbies'}
+    {
+        'id': 17,
+        'amount': -41.95,
+        'description': 'Chess set',
+        'expense_date': '2026-11-24',
+        'category': {
+            'id': 3,
+            'name': 'Hobbies'
+        }
     },
 {
     'id': 18,

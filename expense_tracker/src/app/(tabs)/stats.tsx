@@ -2,12 +2,16 @@ import { View, Text } from 'react-native'
 import React from 'react'
 import { mockData } from '../../mockData.js'
 import SafeWrapper from '@/components/ui/SafeWrapper'
-import StatisticBarChart from '@/components/features/StatisticBarChart'
+import StatsBarChart from '@/components/features/StatsBarChart'
 import StatsPieCard from '@/components/features/StatsPieCard'
 import { ScrollView } from 'react-native'
+import StatsLineChart from '@/components/features/StatsLineChart'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 const stats = () => {
   
+  const insets = useSafeAreaInsets()
+
   return (
     <SafeWrapper>
 
@@ -28,13 +32,18 @@ const stats = () => {
       </View>
 
       <ScrollView
-        contentContainerClassName='w-full h-full flex-1 flex-col gap-5 p-1'
+        contentContainerClassName='w-full h-full min-h-[62rem] flex-col gap-5 p-1'
+        style={{ 
+          flex: 1,
+        }}
+        contentContainerStyle={{ paddingBottom: insets.bottom + 64 }}
         showsVerticalScrollIndicator={false}
       >
-        <StatisticBarChart
+        <StatsBarChart
           data={mockData}
         />
         <StatsPieCard/>
+        <StatsLineChart/>
       </ScrollView>    
 
     </SafeWrapper>    

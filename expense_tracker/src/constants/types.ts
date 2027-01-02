@@ -43,3 +43,10 @@ export type CategoryOutput = {
     color: string;
     category: string;
 };
+
+export type categories = 'Transport' | 'Hobbies' | 'Shopping' | 'Food' | 'Other' | ''
+
+export type lineChartItem = {
+    value: number
+    label: string
+}

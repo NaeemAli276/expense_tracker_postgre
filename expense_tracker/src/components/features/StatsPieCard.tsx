@@ -62,38 +62,23 @@ const StatsPieCard = () => {
                 
                 {/* dropdown menu */}
                 <View
-                    className={`${is_dropdown_active ? 'flex' : 'hidden'} w-40 h-auto bg-white shadow shadow-dark absolute top-12 left-0 rounded-md z-30`}
+                    className={`${is_dropdown_active ? 'flex' : 'hidden'} w-40 h-auto bg-white shadow shadow-dark absolute top-12 left-0 z-30 rounded-md`}
                 >
-                    <TouchableOpacity
-                        className='w-full h-auto p-2 px-3 hover:bg-slate-400'
-                        onPress={() => handle_select_date_format(date_formats[0])}
-                    >
-                        <Text
-                            className='text-sm text-dark font-poppins-regular'
-                        >
-                            {date_formats[0]}
-                        </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        className='w-full h-auto p-2 px-3 hover:bg-slate-400'
-                        onPress={() => handle_select_date_format(date_formats[1])}
-                    >
-                        <Text
-                            className='text-sm text-dark font-poppins-regular'
-                        >
-                            {date_formats[1]}
-                        </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity
-                        className='w-full h-auto p-2 px-3 hover:bg-slate-400'
-                        onPress={() => handle_select_date_format(date_formats[2])}
-                    >
-                        <Text
-                            className='text-sm text-dark font-poppins-regular'
-                        >
-                            {date_formats[2]}
-                        </Text>
-                    </TouchableOpacity>
+                    {
+                        date_formats.map((item) => (
+                            <TouchableOpacity
+                                className='w-full h-auto p-2 px-3 hover:bg-slate-400'
+                                onPress={() => handle_select_date_format(item)}
+                                key={item}
+                            >
+                                <Text
+                                    className='text-sm text-dark font-poppins-regular'
+                                >
+                                    {item}
+                                </Text>
+                            </TouchableOpacity>       
+                        ))
+                    }
                 </View>
 
                 {/* title */}
@@ -126,7 +111,7 @@ const StatsPieCard = () => {
                             <Text
                                 className='text-lg text-center text-dark font-poppins-medium'
                             >
-                                No transactions
+                                No Transactions
                             </Text>
                             <Text
                                 className='text-sm text-center text-dark/60 font-poppins-regular'
@@ -168,6 +153,7 @@ const StatsPieCard = () => {
                                 sum.map((item) => (
                                     <View
                                         className='flex flex-row items-center w-auto gap-2'
+                                        key={item.id}
                                     >
                                         <View 
                                             className={`size-3 rounded`}
