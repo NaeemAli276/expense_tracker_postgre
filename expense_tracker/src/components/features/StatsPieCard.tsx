@@ -1,4 +1,4 @@
-import { DateFormat, BarDatum, CategoryOutput } from '@/constants/types';
+import { DateFormat, CategoryOutput } from '@/constants/types';
 import { View, Text, TouchableOpacity, FlatList } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import { sumByCategory } from '@/utils/dataHandling';
@@ -85,7 +85,7 @@ const StatsPieCard = () => {
                 <Text
                     className='text-sm font-poppins-medium text-dark/70'
                 >
-                    Overview (by category)
+                    Overview by category
                 </Text>
 
             </View>

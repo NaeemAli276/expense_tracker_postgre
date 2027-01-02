@@ -1,4 +1,4 @@
-import { DataItem, CategorySummary, Expense, DateFormat, BarDatum, CategoryOutput, lineChartItem } from '../constants/types'
+import { DataItem, CategorySummary, Expense, DateFormat, graphDatum, CategoryOutput, Categories } from '../constants/types'
 import { startOfWeek, startOfMonth, startOfYear, sumExpenseInRange, endOfMonth, endOfYear, parseDate, endOfWeek, getDateRange } from '../utils/dateHandling'
 
 export function getUniqueCategories(items: DataItem[]): CategorySummary[] {
@@ -125,15 +125,15 @@ export function sumByCategory(
   }));
 }
 
-export function buildBarChartData(
+export function buildChartData(
   expenses: Expense[],
   format: DateFormat,
   now: Date = new Date(),
   colors?: { bar?: string }
-): BarDatum[] {
+): graphDatum[] {
   const barColor = colors?.bar ?? '#03369D';
 
-  const pushBar = (result: BarDatum[], label: string, expense: number) => {
+  const pushBar = (result: graphDatum[], label: string, expense: number) => {
     result.push({
       value: expense,
       label,
@@ -144,7 +144,7 @@ export function buildBarChartData(
   switch (format) {
     case 'This week': {
       // 7 bars: last 7 days ending today
-      const result: BarDatum[] = [];
+      const result: graphDatum[] = [];
       const dayLabels = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
       for (let i = 6; i >= 0; i--) {
@@ -163,7 +163,7 @@ export function buildBarChartData(
 
     case 'This month': {
       // 4 bars: last 4 weeks (each 7 days), ending today
-      const result: BarDatum[] = [];
+      const result: graphDatum[] = [];
 
       for (let w = 3; w >= 0; w--) {
         const end = new Date(now);
@@ -182,7 +182,7 @@ export function buildBarChartData(
 
     case 'Last 6 mon': {
       // 6 bars: last 6 calendar months
-      const result: BarDatum[] = [];
+      const result: graphDatum[] = [];
       const base = new Date(now.getFullYear(), now.getMonth(), 1);
 
       for (let i = 5; i >= 0; i--) {
@@ -198,121 +198,4 @@ export function buildBarChartData(
     default:
       return [];
   }
-}
-
-function getCategoryTotals(
-  expenses: Expense[], 
-  { timeFilters = [], category = 'None' } = {}
-): lineChartItem[] {
-  const referenceDate = new Date();
-
-  // ---- Time filter parsing -------------------------------------------------
-  function getDateThreshold(filter) {
-    const lower = filter.toLowerCase();
-
-    if (lower.includes('this month')) {
-      return new Date(referenceDate.getFullYear(), referenceDate.getMonth(), 1);
-    }
-    if (lower.includes('last month')) {
-      return new Date(referenceDate.getFullYear(), referenceDate.getMonth() - 1, 1);
-    }
-    const monthsMatch = lower.match(/last\s+(\d+)\s+mon/);
-    if (monthsMatch) {
-      const months = parseInt(monthsMatch[1], 10);
-      return new Date(
-        referenceDate.getFullYear(),
-        referenceDate.getMonth() - months,
-        referenceDate.getDate()
-      );
-    }
-    if (lower.includes('this year')) {
-      return new Date(referenceDate.getFullYear(), 0, 1);
-    }
-    return null;
-  }
-
-  // Detect which bucketing mode to use (based on the filters provided)
-  const normalizedFilters = timeFilters.map((f) => String(f).toLowerCase());
-  const isThisMonth = normalizedFilters.some((f) => f.includes('this month'));
-  const isLast6Mon = normalizedFilters.some((f) => /last\s+6\s+mon/.test(f));
-  const isLastNMon = normalizedFilters.some((f) => /last\s+\d+\s+mon/.test(f));
-
-  // Most restrictive (latest) start date across all time filters
-  let threshold = null;
-  for (const filter of timeFilters) {
-    const t = getDateThreshold(filter);
-    if (t && (!threshold || t > threshold)) threshold = t;
-  }
-
-  // ---- Category filter -----------------------------------------------------
-  const filterByCategory =
-    category != null && String(category).toLowerCase() !== 'none';
-  const categoryKey = filterByCategory ? String(category).toLowerCase() : null;
-
-  // ---- Bucketing helpers ---------------------------------------------------
-  const MONTH_NAMES = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-  ];
-
-  // Weeks in the current month: w1 = days 1–7, w2 = 8–14, w3 = 15–21, w4 = 22–end
-  function getWeekBucket(date) {
-    const day = date.getDate();
-    const week = Math.min(4, Math.ceil(day / 7)); // 1..4
-    return `w${week}`;
-  }
-
-  function getMonthBucket(date: Date = new Date) {
-    return MONTH_NAMES[date.getMonth()];
-  }
-
-  function getBucket(date: Date = new Date) {
-    if (isThisMonth) return getWeekBucket(date);
-    if (isLast6Mon || isLastNMon) return getMonthBucket(date);
-    return null; // fall back to category
-  }
-
-  // ---- Aggregate -----------------------------------------------------------
-  const totals = {};
-
-  for (const expense of expenses) {
-    const expenseDate = new Date(expense.expense_date);
-
-    // Date filter
-    if (threshold && expenseDate < threshold) continue;
-
-    // Category filter
-    if (filterByCategory) {
-      const name = (expense.category?.name ?? '').toLowerCase();
-      const id = String(expense.category?.id ?? '');
-      if (name !== categoryKey && id !== categoryKey) continue;
-    }
-
-    // Determine the label
-    const bucket = getBucket(expenseDate);
-    const label = bucket ?? expense.category?.name ?? 'None';
-
-    totals[label] = (totals[label] || 0) + expense.amount;
-  }
-
-  // ---- Output --------------------------------------------------------------
-  // For week labels, keep w1..w4 ordering; for month labels, chronological order
-  const entries = Object.entries(totals);
-
-  if (isThisMonth) {
-    entries.sort((a, b) => {
-      const na = parseInt(a[0].replace('w', ''), 10);
-      const nb = parseInt(b[0].replace('w', ''), 10);
-      return na - nb;
-    });
-  } else if (isLast6Mon || isLastNMon) {
-    entries.sort(
-      (a, b) => MONTH_NAMES.indexOf(a[0]) - MONTH_NAMES.indexOf(b[0])
-    );
-  }
-
-  return entries.map(([label, value]) => ({
-    value: Math.round(value * 100) / 100,
-    label,
-  }));
 }

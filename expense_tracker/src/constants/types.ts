@@ -17,7 +17,7 @@ export type Expense = {
 
 export type DateFormat = 'This week' | 'This month' | 'Last 6 mon';
 
-export type BarDatum = {
+export type graphDatum = {
     value: number;
     label: string;
     frontColor?: string;
@@ -44,9 +44,4 @@ export type CategoryOutput = {
     category: string;
 };
 
-export type categories = 'Transport' | 'Hobbies' | 'Shopping' | 'Food' | 'Other' | ''
-
-export type lineChartItem = {
-    value: number
-    label: string
-}
+export type Categories = 'Transport' | 'Hobbies' | 'Shopping' | 'Food' | 'Other' | 'None'

@@ -3,8 +3,8 @@ import React, { useEffect, useState } from 'react'
 import { BarChart } from 'react-native-gifted-charts'
 import { Expense } from '@/constants/types'
 import DynamicIcon from '../ui/DynamicIcon'
-import { DateFormat, BarDatum } from '../../constants/types'
-import { buildBarChartData } from '@/utils/dataHandling'
+import { DateFormat, graphDatum } from '../../constants/types'
+import { buildChartData } from '@/utils/dataHandling'
 import Stats from '../../app/(tabs)/stats'
 
 interface StatsBarChart {
@@ -22,7 +22,7 @@ const StatsBarChart: React.FC<StatsBarChart> = ({
     const [selected_date_format, set_selected_date_format] = useState<DateFormat>('This month')
     const [is_dropdown_active, set_is_dropdown_active] = useState(false) 
 
-    const [filtered_data, set_filtered_data] = useState<BarDatum[]>(buildBarChartData(
+    const [filtered_data, set_filtered_data] = useState<graphDatum[]>(buildChartData(
         data,
         selected_date_format,
     ) ?? [])
@@ -32,7 +32,7 @@ const StatsBarChart: React.FC<StatsBarChart> = ({
     const handle_select_date_format = (format: DateFormat): void => {
         set_selected_date_format(format)
         set_is_dropdown_active(false)
-        set_filtered_data(buildBarChartData(data, format))
+        set_filtered_data(buildChartData(data, format))
     }
 
     return (

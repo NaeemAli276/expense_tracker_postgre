@@ -32,7 +32,7 @@ const stats = () => {
       </View>
 
       <ScrollView
-        contentContainerClassName='w-full h-full min-h-[62rem] flex-col gap-5 p-1'
+        contentContainerClassName='w-full h-full min-h-[67.5rem] flex-col gap-5 p-1'
         style={{ 
           flex: 1,
         }}
